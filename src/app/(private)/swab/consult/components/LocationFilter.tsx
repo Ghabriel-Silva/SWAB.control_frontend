@@ -1,5 +1,5 @@
 import { Location } from "../../types/swab.response";
-import { FilterSelect } from "./FilterSelect";
+import { GenericSelect } from "@/app/(private)/components";
 
 interface LocationFilterProps {
     locations: Location[];
@@ -13,7 +13,7 @@ export function LocationFilter({
     error
 }: LocationFilterProps) {
     return (
-        <FilterSelect
+        <GenericSelect
             name="locationId"
             label="Local"
             options={locations.map(({

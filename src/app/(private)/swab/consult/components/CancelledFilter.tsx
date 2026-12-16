@@ -1,4 +1,4 @@
-import { FilterSelect } from "./FilterSelect";
+import { GenericSelect } from "@/app/(private)/components";
 
 const options = [
     {
@@ -16,7 +16,7 @@ const options = [
 ]
 
 export function CancelledFilter() {
-    return <FilterSelect
+    return <GenericSelect
         name="isCancelled"
         label="Cancelado"
         options={options}

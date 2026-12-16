@@ -4,10 +4,10 @@ import { cookies } from "next/headers";
 export async function GET(req: Request) {
     const cookieStore = await cookies()
     const token = cookieStore.get('token')?.value
-    const { searchParams } = new URL(req.url)
+    const { search } = new URL(req.url)
 
     try {
-        const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/operator?${searchParams.toString()}`, {
+        const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/operator${search}`, {
             headers: {
                 ...(token && { Authorization: `Bearer ${token}` }),
             },

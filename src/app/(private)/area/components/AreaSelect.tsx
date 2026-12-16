@@ -1,11 +1,12 @@
-import { FilterSelect } from "@/app/(private)/swab/consult/components/FilterSelect";
+import { GenericSelect } from "@/app/(private)/components";
 import { useGetAreas } from "../hooks/useGetAreas";
 
 export function AreaSelect() {
-    const { data: areas = [], isPending, error } = useGetAreas()
+    const { data: response, isPending, error } = useGetAreas()
+    const areas = response?.data ?? [];
 
     return (
-        <FilterSelect
+        <GenericSelect
             name="areaId"
             label="Área"
             options={areas.map(({ id, name }) => ({ label: name, value: id }))}

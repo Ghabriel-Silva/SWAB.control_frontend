@@ -1,3 +1,5 @@
+"use client";
+
 import {
     Box,
     createListCollection,
@@ -5,12 +7,13 @@ import {
     Select
 } from "@chakra-ui/react";
 import { Controller, useFormContext } from "react-hook-form";
-import { FormField } from "@/app/(private)/components";
-import type { SwabFilterValues } from "../validations/filter.swab.schema";
+import { useId } from "react";
+import { FormField } from "./FormField";
+import { SubtitleText } from "@/app/(private)/components";
 import { capitalizeWords } from "@/app/shared/utils/capitalizeWords";
 
-interface FilterSelectProps {
-    name: "areaId" | "locationId" | "isCancelled";
+interface GenericSelectProps {
+    name: string;
     label: string;
     options: { label: string; value: string }[];
     disabled?: boolean;
@@ -18,18 +21,18 @@ interface FilterSelectProps {
     error?: string;
 }
 
-export function FilterSelect({
+export function GenericSelect({
     name,
     label,
     options,
     disabled,
     placeholder = "Todos",
-    error, 
-}: FilterSelectProps) {
-    const {
-        control,
-        formState: { errors }
-    } = useFormContext<SwabFilterValues>();
+    error,
+}: GenericSelectProps) {
+    const { control, formState, getFieldState } = useFormContext()
+    const id = useId()
+    const labelId = `${id}-label`
+    const triggerId = `${id}-trigger`
 
     const collection = createListCollection({
         items: options.map((option) => ({
@@ -44,22 +47,25 @@ export function FilterSelect({
             minW={0}
         >
             <FormField
-                label={label}
-                error={error ?? errors[name]?.message}
+                error={error ?? getFieldState(name, formState).error?.message}
             >
                 <Controller
                     control={control}
                     name={name}
                     render={({ field }) => (
                         <Select.Root
+                            ids={{ label: labelId, trigger: triggerId }}
                             name={field.name}
                             collection={collection}
-                            value={field.value ? [field.value] : []}
+                            value={typeof field.value === "string" && field.value ? [field.value] : []}
                             onValueChange={({ value }) => field.onChange(value[0] === "all" ? "" : value[0] ?? "")}
                             onFocusOutside={field.onBlur}
                             disabled={disabled}
                             size="xs"
                         >
+                            <Select.Label htmlFor={triggerId} _disabled={{ opacity: 1 }}>
+                                <SubtitleText>{label}</SubtitleText>
+                            </Select.Label>
                             <Select.HiddenSelect />
                             <Select.Control>
                                 <Select.Trigger ref={field.ref}>

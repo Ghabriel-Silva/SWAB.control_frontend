@@ -8,6 +8,7 @@ import { ApiResponse } from "@/app/shared/types/api.response";
 export function useGetSwabByLote(lote: string) {
     return useQuery<ApiResponse<SwabApiItem[]>>({
         queryKey: ["swabLote", lote],
+        staleTime: 3 * 60_000,
         queryFn: () => SwabGetByLote(lote),
         enabled: !!lote,
     });

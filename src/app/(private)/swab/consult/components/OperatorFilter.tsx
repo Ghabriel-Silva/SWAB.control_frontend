@@ -1,6 +1,6 @@
 import { Box } from "@chakra-ui/react";
 import { FormField } from "@/app/(private)/components";
-import { OperatorSelect } from "../../components/dialog/OperatorSelect";
+import { OperatorSelect } from "@/app/(private)/operator/components/OperatorSelect";
 import { useFormContext } from "react-hook-form";
 import type { SwabFilterValues } from "../validations/filter.swab.schema";
 

@@ -64,7 +64,7 @@ export const items: RoutesNavType[] = [
 
     {
         label: "Configurações",
-        href: "/configuracoes",
+        href: "/administration",
         roles: [Role.ADMIN, Role.OWNER],
         icon: <FiSettings />,
     },

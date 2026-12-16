@@ -1,6 +1,7 @@
 import { GridItem, HStack, Input, SimpleGrid, Textarea } from "@chakra-ui/react"
 import { FormProvider, useForm, useWatch } from "react-hook-form"
-import { Calendar, OperatorSelect, ResultSelect, Justification, TypeSwabSelect } from "@/app/(private)/swab/components/index";
+import { Calendar, ResultSelect, Justification, TypeSwabSelect } from "@/app/(private)/swab/components/index";
+import { OperatorSelect } from "@/app/(private)/operator/components/OperatorSelect";
 import { FormField, SubtitleText } from "@/app/(private)/components";
 import { SwabDataProps } from "../../types/swab.dataProps";
 import { yupResolver } from "@hookform/resolvers/yup";

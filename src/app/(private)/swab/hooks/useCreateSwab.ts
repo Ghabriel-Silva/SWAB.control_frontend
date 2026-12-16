@@ -5,13 +5,14 @@ import { CreateSwabResponse } from "../types/create.swab.response";
 import { ApiResponse } from "@/app/shared/types/api.response";
 
 export function useCreateSwab() {
-    const queryCliente = useQueryClient()
+    const queryClient = useQueryClient()
     return useMutation<ApiResponse<CreateSwabResponse>, Error, FormCreateType>({
         mutationFn: (data) => CreateSwabService(data),
         onSuccess: async () => {
-            await queryCliente.invalidateQueries({
-                queryKey: ['swab']
-            })
+            await Promise.all([
+                queryClient.invalidateQueries({ queryKey: ["swab"] }),
+                queryClient.invalidateQueries({ queryKey: ["swabLote"] }),
+            ])
         },
     })
 

@@ -12,3 +12,5 @@ export interface ApiResponse<T> {
     data: T;
     meta: Meta;
 }
+
+export type Pagination = Pick<Meta, "page" | "limit">

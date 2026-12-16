@@ -10,13 +10,18 @@ import {
 } from "@chakra-ui/react"
 import { useEffect } from "react"
 
-import { useGetOperators } from "../../hooks/useGetOperators"
-import { Operator } from "../../types/operators/operator.response"
+import { useGetOperators } from "../hooks/useGetOperators"
+import type { Operator } from "../validations/operator.types"
 import { Controller, useFormContext } from "react-hook-form"
-import { SwabSelectProps } from "../../types/swab.select.props"
 import { capitalizeWords } from "@/app/shared/utils/capitalizeWords"
 
-export const OperatorSelect = ({ size = "xs", placeholder = "Pesquisar operador", clearable = true }: SwabSelectProps) => {
+interface OperatorSelectProps {
+    size?: "xs" | "sm"
+    placeholder?: string
+    clearable?: boolean
+}
+
+export const OperatorSelect = ({ size = "xs", placeholder = "Pesquisar operador", clearable = true }: OperatorSelectProps) => {
     const { control } = useFormContext<{ operatorId: string }>()
 
     const { data, isLoading, isError } = useGetOperators()
@@ -103,7 +108,7 @@ export const OperatorSelect = ({ size = "xs", placeholder = "Pesquisar operador"
                                                         truncate
                                                     >
                                                         {operator.position?.name}
-                                                    </Span>                                            
+                                                    </Span>
                                             </HStack>
 
                                             <Combobox.ItemIndicator flexShrink={0} />

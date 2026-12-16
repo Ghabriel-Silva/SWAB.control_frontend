@@ -1,18 +1,14 @@
-import type { ApiResponse } from "@/app/shared/types/api.response";
+import type { Pagination } from "@/app/shared/types/api.response"
+import type { AreasResponse } from "../validations/area.types";
 
-interface Area {
-    id: string;
-    name: string;
-}
-
-export async function getAreas(): Promise<Area[]> {
-    const response = await fetch("/api/area");
-    const data = await response.json();
+export async function getAreas(pagination?: Pagination): Promise<AreasResponse> {
+    const query = pagination ? `?page=${pagination.page}&limit=${pagination.limit}` : ""
+    const response = await fetch(`/api/area${query}`)
+    const data: AreasResponse = await response.json()
 
     if (!response.ok) {
-        throw new Error(data?.message || "Erro ao buscar áreas");
+        throw new Error(data?.message || "Erro ao buscar áreas")
     }
 
-    const result: ApiResponse<Area[]> = data;
-    return result.data;
+    return data;
 }
