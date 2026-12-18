@@ -4,6 +4,13 @@ import { formatDate } from "@/app/shared/utils/formatDate"
 import { Role } from "@/permissions/roles"
 import { Badge } from "@chakra-ui/react"
 import type { GridColDef } from "@mui/x-data-grid"
+import { useCancelUser } from "@/app/(private)/user/hooks/useCancelUser"
+import { CancelAdmin } from "../cancel/CancelAdmin"
+import { DialogUser } from "../dialog/DialogUser"
+import { EditAdmin } from "../edit/EditAdmin"
+import { Can } from "@/permissions/can"
+
+const columnSize = { flex: 1, minWidth: 100 }
 
 const profiles = {
     [Role.OWNER]: { label: "Admin Master", color: "purple" },
@@ -12,19 +19,47 @@ const profiles = {
     [Role.PRODUCTION]: { label: "Produção", color: "orange" },
 }
 
+const managementRolesByTarget: Record<Role, Role[]> = {
+    [Role.OWNER]: [Role.OWNER],
+    [Role.ADMIN]: [Role.OWNER],
+    [Role.LAB]: [Role.OWNER, Role.ADMIN],
+    [Role.PRODUCTION]: [Role.OWNER, Role.ADMIN],
+}
+
+function CancelUserCell({ row }: { row: User }) {
+    const { mutateAsync, isPending } = useCancelUser()
+
+    return (
+        <Can roleUser={managementRolesByTarget[row.role] ?? []}>
+            {(hasPermission) => (
+                <CancelAdmin
+                    entity="usuário"
+                    name={row.name}
+                    disabled={!hasPermission || !row.isActive}
+                    isPending={isPending}
+                    onConfirm={() => mutateAsync(row.id)}
+                />
+            )}
+        </Can>
+    )
+}
+
 export const userColumns: GridColDef<User>[] = [
     {
         field: "name",
         headerName: "Nome",
-        flex: 1,
-        minWidth: 170,
+        ...columnSize,
         valueGetter: (_, row) => capitalizeWords(row.name),
     },
-    { field: "email", headerName: "E-mail", flex: 1, minWidth: 200 },
+    {
+        field: "email",
+        headerName: "E-mail",
+        ...columnSize,
+    },
     {
         field: "role",
         headerName: "Perfil",
-        width: 140,
+        ...columnSize,
         valueGetter: (_, row) => profiles[row.role]?.label ?? row.role,
         renderCell: ({ row, value }) => (
             <Badge colorPalette={profiles[row.role]?.color ?? "gray"}>{value}</Badge>
@@ -33,21 +68,19 @@ export const userColumns: GridColDef<User>[] = [
     {
         field: "sector",
         headerName: "Setor",
-        flex: 1,
-        minWidth: 130,
+        ...columnSize,
         valueGetter: (_, row) => capitalizeWords(row.sector?.name ?? "—"),
     },
     {
         field: "position",
         headerName: "Cargo",
-        flex: 1,
-        minWidth: 130,
+        ...columnSize,
         valueGetter: (_, row) => capitalizeWords(row.position?.name ?? "—"),
     },
     {
         field: "isActive",
         headerName: "Status",
-        width: 110,
+        ...columnSize,
         valueGetter: (_, row) => row.isActive ? "Ativo" : "Inativo",
         renderCell: ({ row, value }) => (
             <Badge colorPalette={row.isActive ? "green" : "red"}>{value}</Badge>
@@ -56,13 +89,39 @@ export const userColumns: GridColDef<User>[] = [
     {
         field: "createdAt",
         headerName: "Criado em",
-        width: 160,
+        ...columnSize,
         valueFormatter: (value) => formatDate(value),
     },
     {
         field: "updatedAt",
         headerName: "Atualizado em",
-        width: 160,
+        ...columnSize,
         valueFormatter: (value) => formatDate(value),
+    },
+    {
+        field: "edit",
+        headerName: "Editar",
+        width: 80,
+        align: "center",
+        headerAlign: "center",
+        disableExport: true,
+        renderCell: ({ row }) => (
+            <Can roleUser={managementRolesByTarget[row.role] ?? []}>
+                {(hasPermission) => (
+                    <EditAdmin entity="usuário" name={row.name} disabled={!hasPermission}>
+                        <DialogUser />
+                    </EditAdmin>
+                )}
+            </Can>
+        ),
+    },
+    {
+        field: "delete",
+        headerName: "Desativar",
+        width: 80,
+        align: "center",
+        headerAlign: "center",
+        disableExport: true,
+        renderCell: ({ row }) => <CancelUserCell row={row} />,
     },
 ]

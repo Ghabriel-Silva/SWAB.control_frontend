@@ -6,8 +6,11 @@ import { defineColorTypeSwab } from "@/app/(private)/utils/defineColorTypeSwab"
 export function TypeSwab({ value }: ValueDataGridColumn<SwabCheckType>) {
 
     return (
-        <Badge  colorPalette={defineColorTypeSwab(value)} >
-            {value.toLocaleLowerCase().replace(/(^\w|\s\w)/g, (m) => m.toUpperCase())}
+        <Badge
+            title={value.toUpperCase()}
+            _hover={{cursor: 'text'}}
+            colorPalette={defineColorTypeSwab(value)} >
+            {value.toUpperCase()}
         </Badge>
     )
 }

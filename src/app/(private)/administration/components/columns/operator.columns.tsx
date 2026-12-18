@@ -3,10 +3,34 @@ import { capitalizeWords } from "@/app/shared/utils/capitalizeWords"
 import { formatDate } from "@/app/shared/utils/formatDate"
 import { Badge } from "@chakra-ui/react"
 import type { GridColDef } from "@mui/x-data-grid"
+import { useCancelOperator } from "@/app/(private)/operator/hooks/useCancelOperator"
+import { CancelAdmin } from "../cancel/CancelAdmin"
+import { DialogOperator } from "../dialog/DialogOperator"
+import { EditAdmin } from "../edit/EditAdmin"
+import { Can } from "@/permissions/can"
+import { Role } from "@/permissions/roles"
 
 export type OperatorRow = Pick<Operator, "id" | "name"> &
     Partial<Pick<Operator, "sector" | "position" | "isActive" | "createdAt" | "updatedAt">>
 
+
+function CancelOperatorCell({ row }: { row: OperatorRow }) {
+    const { mutateAsync, isPending } = useCancelOperator()
+
+    return (
+        <Can roleUser={[Role.OWNER, Role.ADMIN]}>
+            {(hasPermission) => (
+                <CancelAdmin
+                    entity="operador"
+                    name={row.name}
+                    disabled={!hasPermission || !row.isActive}
+                    isPending={isPending}
+                    onConfirm={() => mutateAsync(row.id)}
+                />
+            )}
+        </Can>
+    )
+}
 
 export const operatorColumns: GridColDef<OperatorRow>[] = [
     {
@@ -57,5 +81,27 @@ export const operatorColumns: GridColDef<OperatorRow>[] = [
         headerName: "Atualizado em",
         width: 160,
         valueFormatter: (value) => formatDate(value),
+    },
+    {
+        field: "edit",
+        headerName: "Editar",
+        width: 80,
+        align: "center",
+        headerAlign: "center",
+        disableExport: true,
+        renderCell: ({ row }) => (
+            <EditAdmin entity="operador" name={row.name}>
+                <DialogOperator />
+            </EditAdmin>
+        ),
+    },
+    {
+        field: "delete",
+        headerName: "Desativar",
+        width: 80,
+        align: "center",
+        headerAlign: "center",
+        disableExport: true,
+        renderCell: ({ row }) => <CancelOperatorCell row={row} />,
     },
 ]

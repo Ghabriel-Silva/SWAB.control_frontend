@@ -242,7 +242,7 @@ export const InfoMutate = ({ swab, onSuccess, formRef }: SwabDataProps) => {
                     <Can roleUser={[Role.ADMIN, Role.LAB, Role.OWNER]}>
                         {(hasPermission) => (
                             <FormField disabled={isCancelled || !hasPermission} label="Analista" isRequired error={errors.operatorId?.message}>
-                                <OperatorSelect />
+                                <OperatorSelect  isDisabled/>
                             </FormField>
                         )}
                     </Can>

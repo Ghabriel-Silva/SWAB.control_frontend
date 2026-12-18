@@ -9,6 +9,8 @@ export function IsCancelled({ value }: ValueDataGridColumn<boolean | undefined>)
 
     return (
         <Badge
+            title={value ? 'Swab Inativo' : 'Swab Ativo'}
+            _hover={{ cursor: 'text' }}
             colorPalette={color}
         >
             {value ? 'Sim' : 'NÃO'}

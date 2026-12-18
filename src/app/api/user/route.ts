@@ -15,3 +15,4 @@ export async function GET(req: Request) {
         return Response.json({ message: "Servidor indisponível" }, { status: 500 })
     }
 }
+

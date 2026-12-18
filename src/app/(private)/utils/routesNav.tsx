@@ -33,28 +33,19 @@ export const items: RoutesNavType[] = [
         icon: <FiFilter />,
     },
 
-
     {
-        label: "Tanques e Silos",
-        href: "/tanques",
-        roles: [Role.LAB, Role.ADMIN, Role.OWNER],
+        label: "Localizações",
+        href: "/location",
+        roles: [Role.ADMIN, Role.OWNER],
         icon: < GiWaterTank />,
     },
 
     {
-        label: "Operadores",
-        href: "/operadores",
-        roles: [Role.ADMIN, Role.OWNER],
-        icon: <FiUserCheck />,
+        label: "Configuração",
+        href: "/administration",
+        roles: [ Role.ADMIN, Role.OWNER],
+        icon: <FiSettings />,
     },
-
-    {
-        label: "Gestores",
-        href: "/gestores",
-        roles: [Role.OWNER],
-        icon: <FiUsers />,
-    },
-
     {
         label: "Métricas",
         href: "/metricas",
@@ -62,10 +53,4 @@ export const items: RoutesNavType[] = [
         icon: <FiBarChart2 />,
     },
 
-    {
-        label: "Configurações",
-        href: "/administration",
-        roles: [Role.ADMIN, Role.OWNER],
-        icon: <FiSettings />,
-    },
 ];

@@ -7,6 +7,7 @@ import {
     Span,
     Spinner,
     useListCollection,
+    Status
 } from "@chakra-ui/react"
 import { useEffect } from "react"
 
@@ -19,9 +20,15 @@ interface OperatorSelectProps {
     size?: "xs" | "sm"
     placeholder?: string
     clearable?: boolean
+    isDisabled?: boolean
 }
 
-export const OperatorSelect = ({ size = "xs", placeholder = "Pesquisar operador", clearable = true }: OperatorSelectProps) => {
+export const OperatorSelect = ({
+    size = "xs",
+    placeholder = "Pesquisar operador",
+    clearable = true,
+    isDisabled = false,
+}: OperatorSelectProps) => {
     const { control } = useFormContext<{ operatorId: string }>()
 
     const { data, isLoading, isError } = useGetOperators()
@@ -30,6 +37,7 @@ export const OperatorSelect = ({ size = "xs", placeholder = "Pesquisar operador"
         initialItems: data?.data ?? [],
         itemToString: (item) => item.name,
         itemToValue: (item) => item.id,
+        isItemDisabled: (item) => isDisabled && !item.isActive,
         filter: (text, query, item) => `${text} ${item.position?.name ?? ""}`.toLocaleLowerCase("pt-BR").includes(query.toLocaleLowerCase("pt-BR")),
     })
 
@@ -81,14 +89,17 @@ export const OperatorSelect = ({ size = "xs", placeholder = "Pesquisar operador"
                                     <Span p="2" color="fg.muted">Nenhum operador encontrado</Span>
                                 ) : (
                                     collection.items.map((operator) => (
-                                        <Combobox.Item key={operator.id} item={operator}>
+                                        <Combobox.Item
+                                            key={operator.id}
+                                            item={operator}
+                                         
+                                        >
                                             <HStack
                                                 justify="space-between"
                                                 textStyle="sm"
                                                 flex={1}
                                                 minW={0}
                                                 gap={2}
-                                                cursor="pointer"
                                             >
 
                                                 <Span
@@ -100,15 +111,20 @@ export const OperatorSelect = ({ size = "xs", placeholder = "Pesquisar operador"
                                                 >
                                                     {capitalizeWords(operator.name)}
                                                 </Span>
-                                                    <Span
-                                                        title={capitalizeWords(operator.position?.name ?? "")}
-                                                        color="fg.muted"
-                                                        flex={1}
-                                                        minW={0}
-                                                        truncate
-                                                    >
-                                                        {operator.position?.name}
-                                                    </Span>
+                                                <Span
+                                                    title={capitalizeWords(operator.position?.name ?? "")}
+                                                    color="fg.muted"
+                                                    flex={1}
+                                                    minW={0}
+                                                    truncate
+                                                >
+                                                    {operator.position?.name}
+                                                </Span>
+                                                {isDisabled && !operator.isActive && (
+                                                    <Status.Root colorPalette="red">
+                                                        <Status.Indicator />
+                                                    </Status.Root>
+                                                )}
                                             </HStack>
 
                                             <Combobox.ItemIndicator flexShrink={0} />

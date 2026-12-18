@@ -22,8 +22,11 @@ export const Result = ({ value }: ValueDataGridColumn<SwabCheckResult>) => {
         }
     }
     return (
-        <Badge colorPalette={defineColorResultSwab(value)}>
-            {getResultLabel(value as SwabResult)}
+        <Badge
+            title={getResultLabel(value as SwabResult).toUpperCase()}
+            _hover={{ cursor: 'text' }}
+            colorPalette={defineColorResultSwab(value)}>
+            {getResultLabel(value as SwabResult).toUpperCase()}
         </Badge>
     )
 
