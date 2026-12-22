@@ -1,12 +1,8 @@
 import { cookies } from "next/headers"
 
-export async function PATCH(
-    req: Request,
-    { params }: { params: Promise<{ id: string }> }
-) {
-    const { id } = await params
+export async function PATCH(req: Request, { params }: { params: Promise<{ id: string }> }) {
     const token = (await cookies()).get("token")?.value
-    if (!token) return Response.json({ message: "Não autenticado" }, { status: 401 })
+    const { id } = await params
 
     try {
         const response = await fetch(
@@ -14,12 +10,12 @@ export async function PATCH(
             {
                 method: "PATCH",
                 headers: {
-                    Authorization: `Bearer ${token}`,
                     "Content-Type": "application/json",
+                    ...(token && { Authorization: `Bearer ${token}` }),
                 },
-                body: JSON.stringify(await req.json()),
                 cache: "no-store",
-            }
+                body: JSON.stringify(await req.json()),
+            },
         )
 
         return Response.json(await response.json(), { status: response.status })

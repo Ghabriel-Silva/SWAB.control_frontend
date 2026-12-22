@@ -63,13 +63,21 @@ export const ClientAdmin = () => {
                                     <Dialog.Title>{createLabel}</Dialog.Title>
                                 </Dialog.Header>
                                 <Dialog.Body>
-                                    <form id={createFormId} key={activeSection}>
-                                        {activeSection === "operator" && <DialogOperator />}
-                                        {activeSection === "area" && <DialogArea />}
-                                        {activeSection === "sector" && <DialogSector />}
-                                        {activeSection === "position" && <DialogPosition />}
-                                        {activeSection === "user" && <DialogUser />}
-                                    </form>
+                                    {activeSection === "operator" &&
+                                        <DialogOperator formId={createFormId} onSuccess={() => setCreateOpen(false)}
+                                        />}
+                                    {activeSection === "area" &&
+                                        <DialogArea formId={createFormId} onSuccess={() => setCreateOpen(false)}
+                                        />}
+                                    {activeSection === "sector" &&
+                                        <DialogSector formId={createFormId} onSuccess={() => setCreateOpen(false)}
+                                        />}
+                                    {activeSection === "position" &&
+                                        <DialogPosition formId={createFormId} onSuccess={() => setCreateOpen(false)}
+                                        />}
+                                    {activeSection === "user" &&
+                                        <DialogUser formId={createFormId} onSuccess={() => setCreateOpen(false)}
+                                        />}
                                 </Dialog.Body>
                                 <Dialog.Footer>
                                     <Dialog.ActionTrigger asChild>

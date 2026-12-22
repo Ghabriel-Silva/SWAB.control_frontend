@@ -27,13 +27,15 @@ export const createUserSchema = yup.object({
         .required("O perfil é obrigatório"),
     sectorId: yup
         .string()
+        .transform((value) => value === "" ? undefined : value)
         .uuid("Setor inválido")
         .when("role", {
             is: (role: CreatableUserRole) =>
                 role === UserRole.LAB || role === UserRole.PRODUCTION,
-            then: (schema) => schema.required("O setor é obrigatório para LAB e PRODUCTION"),
+            then: (schema) => schema.required("O setor é obrigatório"),
             otherwise: (schema) => schema.optional(),
         }),
-}).stripUnknown()
+})
+.stripUnknown()
 
 export type CreateUserType = yup.InferType<typeof createUserSchema>

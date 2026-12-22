@@ -9,7 +9,6 @@ import {
 import { Controller, useFormContext } from "react-hook-form";
 import { useId } from "react";
 import { FormField } from "./FormField";
-import { SubtitleText } from "@/app/(private)/components";
 import { capitalizeWords } from "@/app/shared/utils/capitalizeWords";
 
 interface GenericSelectProps {
@@ -19,6 +18,7 @@ interface GenericSelectProps {
     disabled?: boolean;
     placeholder?: string;
     error?: string;
+    isRequired?: boolean
 }
 
 export function GenericSelect({
@@ -28,6 +28,7 @@ export function GenericSelect({
     disabled,
     placeholder = "Todos",
     error,
+    isRequired,
 }: GenericSelectProps) {
     const { control, formState, getFieldState } = useFormContext()
     const id = useId()
@@ -47,6 +48,8 @@ export function GenericSelect({
             minW={0}
         >
             <FormField
+                label={label}
+                isRequired={isRequired}
                 error={error ?? getFieldState(name, formState).error?.message}
             >
                 <Controller
@@ -63,9 +66,6 @@ export function GenericSelect({
                             disabled={disabled}
                             size="xs"
                         >
-                            <Select.Label htmlFor={triggerId} _disabled={{ opacity: 1 }}>
-                                <SubtitleText>{label}</SubtitleText>
-                            </Select.Label>
                             <Select.HiddenSelect />
                             <Select.Control>
                                 <Select.Trigger ref={field.ref}>
